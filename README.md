@@ -75,11 +75,18 @@ Peer dependencies, which the site installs:
 Node.js 24.
 
 ```sh
-npm install
+npm ci
+npm run lint    # ESLint, including .astro components
 npm run check   # type-check the plugin
+npm run build   # build the example site in example/
+npm run dev     # serve the example site with live reload
 ```
 
-The `.astro` components and CSS are shipped as source and compiled by the consuming site. To try a change in a site without publishing, pack it and install the tarball there:
+[CI](.github/workflows/ci.yaml) runs lint, check and build on pull requests and pushes to `main`. The ESLint formatting rules match the other flok repositories.
+
+`example/` is a minimal Starlight site that uses the theme like a consuming site does, with a small OpenAPI spec for the HTTP API pages. Its build fails if a starlight-openapi component the theme overrides no longer exists, which is the usual breakage when upgrading starlight-openapi.
+
+The `.astro` components and CSS are shipped as source and compiled by the consuming site. To try a change in a real site without publishing, pack it and install the tarball there:
 
 ```sh
 npm pack --pack-destination /tmp
