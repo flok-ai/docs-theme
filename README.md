@@ -4,6 +4,8 @@ Shared [Starlight](https://starlight.astro.build/) theme for flok documentation 
 
 The design follows [Scalar](https://scalar.com/)'s API reference: neutral colors, a flat sidebar, and quiet constraint text.
 
+![Platform Services API overview with the theme: flat sidebar with HTTP method badges, neutral colors and operation list](docs/preview.png)
+
 ## What it provides
 
 | What | Where | Notes |
