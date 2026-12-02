@@ -1,3 +1,5 @@
 node_modules/
 *.tgz
 .devcontainer/devcontainer.json
+example/dist/
+example/.astro/

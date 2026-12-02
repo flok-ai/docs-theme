@@ -26,7 +26,10 @@
     "src"
   ],
   "scripts": {
+    "lint": "eslint .",
     "check": "tsc --noEmit -p .",
+    "build": "astro build --root example",
+    "dev": "astro dev --root example",
     "release": "commit-and-tag-version",
     "release:minor": "commit-and-tag-version --release-as minor",
     "release:manual": "commit-and-tag-version --release-as minor --skip.commit --skip.tag"
@@ -48,11 +51,17 @@
   },
   "devDependencies": {
     "@astrojs/starlight": "0.42.8",
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^5.10.0",
     "@types/node": "^24.19.2",
     "astro": "7.4.13",
     "commit-and-tag-version": "^13.5.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
     "starlight-openapi": "0.27.0",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
   },
   "engines": {
     "node": ">=24"
