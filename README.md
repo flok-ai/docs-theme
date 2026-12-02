@@ -92,6 +92,20 @@ Tailwind's automatic source detection skips `node_modules`, so `theme.css` regis
 
 ## Releasing
 
-1. Bump `version` in `package.json` and merge to `main`.
-2. Tag the merge commit `v<version>` and push the tag.
-3. Update each site's dependency to `github:flok-ai/docs-theme#v<version>`.
+Releases use [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version). It derives the next version from the [Conventional Commits](https://www.conventionalcommits.org/) since the last tag, updates `CHANGELOG.md`, `package.json` and `package-lock.json`, commits, and creates a `v<version>` tag. Changelog sections are configured in `.versionrc.json`.
+
+On an up-to-date `main`:
+
+```sh
+npm run release          # version from commits (see below)
+npm run release:minor    # force a minor bump, for example for a new feature while below 1.0
+git push --follow-tags origin main
+```
+
+From 1.0, `fix` bumps the patch, `feat` the minor and a breaking change the major version. Below 1.0 each bump is one level lower: `fix` and `feat` bump the patch, a breaking change the minor version.
+
+Add `-- --dry-run` to preview the version and changelog without changing anything. `npm run release:manual` bumps the version and writes the changelog but skips the commit and tag, for editing before committing.
+
+The first release tags the current `0.1.0` without bumping it: `npm run release -- --first-release`.
+
+Then update each site's dependency to the new tag: `npm install --save-dev github:flok-ai/docs-theme#v<version>`.
