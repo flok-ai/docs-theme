@@ -26,7 +26,10 @@
     "src"
   ],
   "scripts": {
-    "check": "tsc --noEmit -p ."
+    "check": "tsc --noEmit -p .",
+    "release": "commit-and-tag-version",
+    "release:minor": "commit-and-tag-version --release-as minor",
+    "release:manual": "commit-and-tag-version --release-as minor --skip.commit --skip.tag"
   },
   "dependencies": {
     "@astrojs/starlight-tailwind": "5.0.0",
@@ -47,6 +50,7 @@
     "@astrojs/starlight": "0.42.8",
     "@types/node": "^24.19.2",
     "astro": "7.4.13",
+    "commit-and-tag-version": "^13.5.0",
     "starlight-openapi": "0.27.0",
     "typescript": "~6.0.3"
   },
