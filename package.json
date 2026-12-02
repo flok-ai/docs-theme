@@ -1,0 +1,56 @@
+{
+  "name": "@flok-ai/docs-theme",
+  "version": "0.1.0",
+  "description": "Shared Starlight theme for flok documentation sites",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flok-ai/docs-theme.git"
+  },
+  "type": "module",
+  "keywords": [
+    "astro-integration",
+    "starlight",
+    "starlight-plugin"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./components/*": "./src/components/*",
+    "./styles/*": "./src/styles/*"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@astrojs/starlight-tailwind": "5.0.0",
+    "@tailwindcss/vite": "4.3.3",
+    "tailwindcss": "4.3.3"
+  },
+  "peerDependencies": {
+    "@astrojs/starlight": "^0.42.8",
+    "astro": "^7.4.13",
+    "starlight-openapi": "0.27.0"
+  },
+  "peerDependenciesMeta": {
+    "starlight-openapi": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "0.42.8",
+    "@types/node": "^24.19.2",
+    "astro": "7.4.13",
+    "starlight-openapi": "0.27.0",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
