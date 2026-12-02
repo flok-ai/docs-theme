@@ -23,7 +23,9 @@ export default function docsTheme(options = {}) {
   return {
     name: packageName,
     hooks: {
-      'config:setup'({ config, updateConfig, addIntegration, logger }) {
+      'config:setup'({
+        config, updateConfig, addIntegration, logger,
+      }) {
         // Tailwind base and design tokens must come first, as Starlight's Tailwind guide requires.
         // Site styles follow, so a site can override theme tokens.
         updateConfig({

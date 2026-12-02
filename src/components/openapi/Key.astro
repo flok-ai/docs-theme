@@ -9,12 +9,20 @@ interface Props {
   required?: boolean | undefined
 }
 
-const { additional, deprecated, name, required } = Astro.props
+const {
+  additional, deprecated, name, required,
+} = Astro.props
 ---
 
 <div class="sl-openapi-key not-content col-span-full mt-0 grid grid-cols-subgrid border-t border-gray-200 py-3 first:border-t-0 first:pt-0 dark:border-gray-800">
   <div class="min-w-0 break-words">
-    <span class:list={['font-mono text-sm font-semibold text-gray-900 dark:text-gray-100', { 'line-through': deprecated, 'italic': additional }]}>
+    <span class:list={[
+      'font-mono text-sm font-semibold text-gray-900 dark:text-gray-100',
+      {
+        'line-through': deprecated,
+        'italic': additional,
+      },
+    ]}>
       {name}
     </span>
     {required && <div class="text-xs text-red-600 dark:text-red-400">required</div>}
