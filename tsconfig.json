@@ -1,0 +1,16 @@
+{
+  // Type-checks the plugin's JavaScript (JSDoc) against Starlight, Astro and Vite types.
+  // The .astro components are compiled by the consuming site.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["src/**/*.mjs", "src/**/*.d.ts"]
+}
